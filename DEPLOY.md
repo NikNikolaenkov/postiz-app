@@ -8,6 +8,8 @@ This branch contains a production-oriented Docker Compose setup for deploying th
 - `docker-compose.prod.yml` runs Postiz, PostgreSQL, Redis, and Temporal.
 - `.env.production.example` is the template for VPS secrets and public URLs.
 - `deploy/deploy.sh` updates the server from Git and restarts the compose stack.
+- `SOCIAL_INTEGRATIONS.md` explains production OAuth setup for TikTok, Instagram,
+  Facebook, and YouTube/Shorts.
 
 ## First Deploy On VPS
 
@@ -59,3 +61,4 @@ docker compose -f docker-compose.prod.yml --env-file .env.production restart pos
 - The container runs the existing Postiz startup script, which applies Prisma schema changes on startup.
 - `deploy/deploy.sh` creates a PostgreSQL dump before updating an already running stack.
 - Keep `.env.production` only on the VPS. Do not commit it.
+- Configure social networks using [SOCIAL_INTEGRATIONS.md](SOCIAL_INTEGRATIONS.md).
